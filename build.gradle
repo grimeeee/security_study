@@ -1,0 +1,92 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.3.12'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'war'
+}
+
+war {
+	archiveFileName = 'api.war'
+}
+
+group = 'travel'
+
+bootJar {
+	archiveBaseName.set('travel')
+	archiveVersion.set('1.0.0')
+}
+
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+configurations {
+	all {
+		exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+	}
+}
+dependencies {
+
+	// Spring Boot Starters
+	implementation 'org.springframework.boot:spring-boot-starter-web'           // Spring Web
+	implementation 'org.springframework.boot:spring-boot-starter-validation'    // Bean Validation
+	implementation 'org.springframework.boot:spring-boot-starter-log4j2'        // Log4j2 로깅
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'    // Spring Data Redis
+	implementation 'org.springframework.boot:spring-boot-starter-aop'
+	implementation 'org.springframework.boot:spring-boot-starter-mail'          // Spring Mail
+
+	// Database
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'  // MyBatis
+	implementation 'com.h2database:h2'                                           // 개발용 임베디드 DB (실서비스 시 PostgreSQL 사용)
+	implementation 'org.postgresql:postgresql:42.7.3'                             // PostgreSQL JDBC (실 DB 연동 시)
+	implementation 'org.bgee.log4jdbc-log4j2:log4jdbc-log4j2-jdbc4.1:1.16'       // SQL 로깅 (log4jdbc)
+
+	// security
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+
+	// jwt
+	implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+	implementation 'io.jsonwebtoken:jjwt-impl:0.11.5'
+	implementation 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+	// health check
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+	// API 문서화
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'    // Swagger UI
+
+	// 로깅
+	implementation 'org.apache.logging.log4j:log4j-core:2.22.1'                 // Log4j2 코어
+	implementation 'org.apache.logging.log4j:log4j-api:2.22.1'                  // Log4j2 API
+
+	// 유틸리티
+	implementation 'com.github.f4b6a3:tsid-creator:5.2.6'                        // TSID 생성기 (Time-Sorted Unique ID)
+
+	// 개발 도구
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'             // 개발 시 자동 재시작 등
+
+	// Lombok
+	compileOnly 'org.projectlombok:lombok'                                      // 컴파일 시점에만 사용
+	annotationProcessor 'org.projectlombok:lombok'                              // 어노테이션 프로세서
+
+//	// stp
+//	implementation 'com.github.mwiede:jsch:0.2.16'
+
+	// 테스트
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'      // Spring 테스트
+	testCompileOnly 'org.projectlombok:lombok'                                  // 테스트에서 Lombok 사용
+	testAnnotationProcessor 'org.projectlombok:lombok'                          // 테스트용 어노테이션 프로세서
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'                // JUnit 5 런처
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
